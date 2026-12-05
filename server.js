@@ -67,7 +67,7 @@ const readRaw = (req, limit = 1e6) => new Promise((ok, no) => {
 });
 const readJson = async (req) => { const b = await readRaw(req); try { return b.length ? JSON.parse(b) : {}; } catch (e) { return {}; } };
 /* storage cap: everything under data/files, including covers and half-finished uploads */
-const CAP = Math.round((+process.env.STORAGE_CAP_GB || 20) * 1e9);
+const CAP = Math.round((+process.env.STORAGE_CAP_GB || 100) * 1e9);
 const du = (dir) => { let n = 0; if (!fs.existsSync(dir)) return 0; for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const p = path.join(dir, e.name); n += e.isDirectory() ? du(p) : fs.statSync(p).size; } return n; };
 let used = du(FILES);
 const fmtSize = (b) => (b >= 1e9 ? +(b / 1e9).toFixed(1) + ' GB' : b >= 1e6 ? Math.round(b / 1e6) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB');
